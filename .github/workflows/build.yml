@@ -1,0 +1,16 @@
+name: Build exe
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pywebview minecraft-launcher-lib pyinstaller
+      - run: pyinstaller --onefile --noconsole --uac-admin --icon icon.ico --collect-all minecraft_launcher_lib --name SchoolVisuals launcher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SchoolVisuals
+          path: dist/SchoolVisuals.exe
